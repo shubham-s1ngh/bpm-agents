@@ -11,7 +11,7 @@ Current local target:
 - Camunda: local Camunda 8.9 setup
 - Application: Spring Boot service on `server.port=8081`
 - Camunda REST base: `http://localhost:8080/v2`
-- LLM runtime: local Ollama-compatible model configured through `application.yaml`
+- LLM runtime: profile-selectable OpenAI API or local Ollama; `openai` is the default profile and requires `OPENAI_API_KEY`
 
 ## Non-Negotiable Agent Rules
 

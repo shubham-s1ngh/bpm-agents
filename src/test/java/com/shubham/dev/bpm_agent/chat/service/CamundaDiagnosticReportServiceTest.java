@@ -24,7 +24,8 @@ class CamundaDiagnosticReportServiceTest {
                     evidenceDigestService,
                     groundingValidator,
                     mock(WorkflowKnowledgeVectorStoreService.class),
-                    mock(ChatRuntimeOptionsFactory.class));
+                    mock(ChatRuntimeOptionsFactory.class),
+                    new AiTokenUsageTracker());
 
     @Test
     void buildsStableDiagnosticContractWithoutLegacySections() {

@@ -15,6 +15,7 @@ import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.memory.InMemoryChatMemoryRepository;
 import org.springframework.ai.chat.memory.MessageWindowChatMemory;
+import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -49,6 +50,7 @@ public class CamundaAgentChatService {
     private final CamundaToolDispatchService toolDispatchService;
     private final CamundaDiagnosticReportService diagnosticReportService;
     private final ChatRuntimeOptionsFactory chatRuntimeOptionsFactory;
+    private final AiTokenUsageTracker aiTokenUsageTracker;
     private final ObjectMapper objectMapper;
 
     private final InMemoryChatMemoryRepository memoryRepository = new InMemoryChatMemoryRepository();
@@ -63,6 +65,7 @@ public class CamundaAgentChatService {
                                    CamundaToolDispatchService toolDispatchService,
                                    CamundaDiagnosticReportService diagnosticReportService,
                                    ChatRuntimeOptionsFactory chatRuntimeOptionsFactory,
+                                   AiTokenUsageTracker aiTokenUsageTracker,
                                    ObjectMapper objectMapper) {
         this.chatClientBuilder = chatClientBuilder;
         this.diagnosticTools = diagnosticTools;
@@ -70,6 +73,7 @@ public class CamundaAgentChatService {
         this.toolDispatchService = toolDispatchService;
         this.diagnosticReportService = diagnosticReportService;
         this.chatRuntimeOptionsFactory = chatRuntimeOptionsFactory;
+        this.aiTokenUsageTracker = aiTokenUsageTracker;
         this.objectMapper = objectMapper;
     }
 
@@ -136,6 +140,7 @@ public class CamundaAgentChatService {
 
             return runExecutionLoop(prompt, conversationId, strategyOpt, executionChatClient, allowRetryIncident);
         } finally {
+            aiTokenUsageTracker.complete(conversationId);
             memoryRepository.deleteByConversationId(conversationId);
             log.info("[DYNAMIC AGENT SESSION COMPLETE] Memory repository cleared for thread: {}", conversationId);
         }
@@ -165,7 +170,9 @@ public class CamundaAgentChatService {
                 promptSpec = promptSpec.options(runtimeOptions);
             }
 
-            String modelOutput = promptSpec.call().content();
+            ChatResponse chatResponse = promptSpec.call().chatResponse();
+            aiTokenUsageTracker.record(conversationId, "execution", chatResponse);
+            String modelOutput = chatResponse.getResult().getOutput().getText();
 
             log.info("[AGENT LOOP - STEP {}] Model Response:\n{}", step, modelOutput);
 

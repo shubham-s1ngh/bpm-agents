@@ -31,6 +31,7 @@ class CamundaAgentChatServiceTest {
                 mock(CamundaToolDispatchService.class),
                 mock(CamundaDiagnosticReportService.class),
                 mock(ChatRuntimeOptionsFactory.class),
+                new AiTokenUsageTracker(),
                 new ObjectMapper());
 
         Optional<Long> extracted = service.extractRequestedProcessInstanceKey(
@@ -49,6 +50,7 @@ class CamundaAgentChatServiceTest {
                 mock(CamundaToolDispatchService.class),
                 mock(CamundaDiagnosticReportService.class),
                 mock(ChatRuntimeOptionsFactory.class),
+                new AiTokenUsageTracker(),
                 new ObjectMapper());
 
         Optional<Long> extracted = service.extractRequestedProcessInstanceKey(
@@ -70,6 +72,7 @@ class CamundaAgentChatServiceTest {
                 toolDispatchService,
                 reportService,
                 mock(ChatRuntimeOptionsFactory.class),
+                new AiTokenUsageTracker(),
                 new ObjectMapper());
 
         when(diagnosticTools.resolveIncidentsByProcessInstance("2251799813950818"))
@@ -103,6 +106,7 @@ class CamundaAgentChatServiceTest {
                 mock(CamundaToolDispatchService.class),
                 mock(CamundaDiagnosticReportService.class),
                 mock(ChatRuntimeOptionsFactory.class),
+                new AiTokenUsageTracker(),
                 new ObjectMapper());
 
         String response = service.handleSearchProcessInstancesResult(
@@ -146,6 +150,7 @@ class CamundaAgentChatServiceTest {
                 mock(CamundaToolDispatchService.class),
                 mock(CamundaDiagnosticReportService.class),
                 mock(ChatRuntimeOptionsFactory.class),
+                new AiTokenUsageTracker(),
                 new ObjectMapper());
 
         String response = service.handlePrompt("retry incidents for ORD-55421 and INV-99211");
@@ -176,6 +181,7 @@ class CamundaAgentChatServiceTest {
                 toolDispatchService,
                 mock(CamundaDiagnosticReportService.class),
                 mock(ChatRuntimeOptionsFactory.class),
+                new AiTokenUsageTracker(),
                 new ObjectMapper());
 
         when(strategyRegistry.getStrategyForPrompt("retry incidents for ORD-55421 and ORD-55422"))
@@ -271,6 +277,7 @@ class CamundaAgentChatServiceTest {
                 toolDispatchService,
                 mock(CamundaDiagnosticReportService.class),
                 mock(ChatRuntimeOptionsFactory.class),
+                new AiTokenUsageTracker(),
                 new ObjectMapper());
 
         when(strategyRegistry.getStrategyForPrompt("retry incidents for ORD-55431 and ORD-55432"))
@@ -333,6 +340,7 @@ class CamundaAgentChatServiceTest {
                 toolDispatchService,
                 reportService,
                 mock(ChatRuntimeOptionsFactory.class),
+                new AiTokenUsageTracker(),
                 new ObjectMapper());
 
         Map<String, Object> blockedDiagnostic = Map.of(

@@ -1,0 +1,24 @@
+spring:
+  config:
+    activate:
+      on-profile: openai
+  ai:
+    model:
+      chat: openai
+      embedding: openai
+      image: none
+      audio:
+        transcription: none
+        speech: none
+      moderation: none
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-6-luna}
+          temperature: ${OPENAI_TEMPERATURE:0.0}
+          max-tokens: ${OPENAI_MAX_TOKENS:512}
+          tool-choice: auto
+      embedding:
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}

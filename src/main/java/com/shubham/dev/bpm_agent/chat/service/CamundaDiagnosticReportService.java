@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.memory.ChatMemory;
+import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -35,19 +36,22 @@ public class CamundaDiagnosticReportService {
     private final CamundaReportGroundingValidator groundingValidator;
     private final WorkflowKnowledgeVectorStoreService workflowKnowledgeVectorStoreService;
     private final ChatRuntimeOptionsFactory chatRuntimeOptionsFactory;
+    private final AiTokenUsageTracker aiTokenUsageTracker;
 
     public CamundaDiagnosticReportService(ObjectMapper objectMapper,
                                           ChatClient.Builder chatClientBuilder,
                                           CamundaEvidenceDigestService evidenceDigestService,
                                           CamundaReportGroundingValidator groundingValidator,
                                           WorkflowKnowledgeVectorStoreService workflowKnowledgeVectorStoreService,
-                                          ChatRuntimeOptionsFactory chatRuntimeOptionsFactory) {
+                                          ChatRuntimeOptionsFactory chatRuntimeOptionsFactory,
+                                          AiTokenUsageTracker aiTokenUsageTracker) {
         this.objectMapper = objectMapper;
         this.chatClientBuilder = chatClientBuilder;
         this.evidenceDigestService = evidenceDigestService;
         this.groundingValidator = groundingValidator;
         this.workflowKnowledgeVectorStoreService = workflowKnowledgeVectorStoreService;
         this.chatRuntimeOptionsFactory = chatRuntimeOptionsFactory;
+        this.aiTokenUsageTracker = aiTokenUsageTracker;
     }
 
     public String generateReport(String conversationId,
@@ -127,7 +131,9 @@ public class CamundaDiagnosticReportService {
                 promptSpec = promptSpec.options(chatRuntimeOptionsFactory.textModeOptions().get());
             }
 
-            generatedReport = stripMarkdownFence(promptSpec.call().content());
+            ChatResponse chatResponse = promptSpec.call().chatResponse();
+            aiTokenUsageTracker.record(conversationId, "report", chatResponse);
+            generatedReport = stripMarkdownFence(chatResponse.getResult().getOutput().getText());
 
             List<String> validationErrors = groundingValidator.validate(generatedReport, snapshot);
             if (validationErrors.isEmpty()) {

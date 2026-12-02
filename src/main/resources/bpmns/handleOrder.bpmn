@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_06rtq20" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.47.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_06rtq20" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.47.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:collaboration id="Collaboration_1n7xsv8">
     <bpmn:participant id="Participant_0of6eu9" name="premier category" processRef="handleOrderId" />
+    <bpmn:textAnnotation id="TextAnnotation_1qleqsl">
+      <bpmn:text>this sanitizes payload</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1eg0ehy" associationDirection="None" sourceRef="scriptTaskSanitizeOrderPayload" targetRef="TextAnnotation_1qleqsl" />
   </bpmn:collaboration>
   <bpmn:process id="handleOrderId" name="handle order" isExecutable="true">
     <bpmn:startEvent id="StartEvent_1" name="start">
@@ -210,6 +214,14 @@
         <di:waypoint x="580" y="350" />
         <di:waypoint x="580" y="402" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1eg0ehy_di" bpmnElement="Association_1eg0ehy">
+        <di:waypoint x="320" y="200" />
+        <di:waypoint x="320" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="TextAnnotation_1qleqsl_di" bpmnElement="TextAnnotation_1qleqsl">
+        <dc:Bounds x="270" y="230" width="100" height="41" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>

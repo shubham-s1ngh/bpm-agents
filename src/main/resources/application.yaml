@@ -1,6 +1,8 @@
 spring:
   application:
     name: bpm-ai
+  profiles:
+    default: openai
   datasource:
     # Default local rule catalog. Override these in higher environments to move Flyway-managed rules to PostgreSQL, MySQL, or another RDBMS.
     url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./data/bpm_ai;MODE=PostgreSQL;AUTO_SERVER=TRUE}
@@ -24,37 +26,6 @@ spring:
     locations: classpath:db/migration
     # This branch restored the migration files after source drift; keep startup tolerant of local checksum history.
     validate-on-migrate: false
-  ai:
-    # Default local wiring keeps the existing OpenAI-compatible chat path and
-    # Ollama embeddings. Switch to `ollama` or `azure-openai` profiles to move
-    # both chat and embeddings onto a single provider.
-    model:
-      chat: openai
-      embedding: ollama
-      image: none
-      audio:
-        transcription: none
-        speech: none
-      moderation: none
-    openai:
-      api-key: ${OPENAI_API_KEY:not-needed}
-      base-url: ${GPT4ALL_BASE_URL:http://localhost:11434}
-      chat:
-        options:
-          model: ${GPT4ALL_MODEL:qwen2.5-coder:7b}
-          temperature: ${GPT4ALL_TEMPERATURE:0.0}
-          max-tokens: ${GPT4ALL_MAX_TOKENS:512}
-          tool-choice: auto
-    ollama:
-      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
-      chat:
-        options:
-          model: ${OLLAMA_MODEL:qwen2.5-coder:7b}
-          temperature: ${OLLAMA_TEMPERATURE:0.0}
-          tool-choice: auto
-      embedding:
-        options:
-          model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
 # ── Server port (avoids conflict with Camunda on 8080) ───────────────
 server:
   port: 8081
@@ -73,8 +44,8 @@ camunda:
     auth:
       method: none
     # Addresses must include the protocol (http/https)
-    grpc-address: http://localhost:26500
-    rest-address: http://localhost:8080
+    grpc-address: http://local-camunda-server:26500
+    rest-address: http://local-camunda-server:8080
     # To use gRPC as default (required for job streaming)
     prefer-rest-over-grpc: false
     # Advanced settings

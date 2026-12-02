@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -17,11 +18,16 @@ public class CamundaOrchestrationClient {
     private static final Logger log = LoggerFactory.getLogger(CamundaOrchestrationClient.class);
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
+    private final String camundaUrl;
 
-    public CamundaOrchestrationClient(RestClient.Builder restClientBuilder, ObjectMapper objectMapper) {
+    public CamundaOrchestrationClient(
+            RestClient.Builder restClientBuilder,
+            ObjectMapper objectMapper,
+            @Value("${camunda.client.rest-address}") String camundaUrl) {
         this.objectMapper = objectMapper;
+        this.camundaUrl = camundaUrl;
         this.restClient = restClientBuilder
-                .baseUrl("http://localhost:8080/v2") // Replace with your target cluster gateway base address
+                .baseUrl(camundaUrl + "/v2")
                 .build();
     }
 
