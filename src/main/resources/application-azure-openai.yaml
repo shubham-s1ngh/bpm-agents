@@ -6,9 +6,17 @@ spring:
     model:
       chat: azure-openai
       embedding: azure-openai
+      # The OpenAI starter is also available for the separate `openai` profile.
+      # Disable its optional audio models here so they do not request an OpenAI
+      # API key when this profile is using Azure credentials only.
+      image: none
+      audio:
+        transcription: none
+        speech: none
+      moderation: none
     azure:
       openai:
-        endpoint: ${AZURE_OPENAI_ENDPOINT:https://ai-poc-df.openai.azure.com}
+        endpoint: ${AZURE_OPENAI_ENDPOINT}
         api-key: ${AZURE_OPENAI_API_KEY}
         chat:
           options:
