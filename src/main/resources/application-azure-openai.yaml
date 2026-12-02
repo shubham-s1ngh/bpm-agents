@@ -8,7 +8,7 @@ spring:
       embedding: azure-openai
     azure:
       openai:
-        endpoint: ${AZURE_OPENAI_ENDPOINT}
+        endpoint: ${AZURE_OPENAI_ENDPOINT:https://ai-poc-df.openai.azure.com}
         api-key: ${AZURE_OPENAI_API_KEY}
         chat:
           options:
