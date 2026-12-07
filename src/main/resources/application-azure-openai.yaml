@@ -4,8 +4,8 @@ spring:
       on-profile: azure-openai
   ai:
     model:
-      chat: azure-openai
-      embedding: azure-openai
+      chat: openai
+      embedding: openai
       # The OpenAI starter is also available for the separate `openai` profile.
       # Disable its optional audio models here so they do not request an OpenAI
       # API key when this profile is using Azure credentials only.
@@ -14,15 +14,17 @@ spring:
         transcription: none
         speech: none
       moderation: none
-    azure:
-      openai:
-        endpoint: ${AZURE_OPENAI_ENDPOINT}
-        api-key: ${AZURE_OPENAI_API_KEY}
-        chat:
-          options:
-            deployment-name: ${AZURE_OPENAI_CHAT_DEPLOYMENT:gpt-4.1-mini}
-            temperature: ${AZURE_OPENAI_TEMPERATURE:0.0}
-            max-tokens: ${AZURE_OPENAI_MAX_TOKENS:512}
-        embedding:
-          options:
-            deployment-name: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT:text-embedding-3-small}
+    openai:
+      # Use the Azure OpenAI v1 base URL, including `/openai/v1`.
+      base-url: ${AZURE_OPENAI_ENDPOINT}
+      api-key: ${AZURE_OPENAI_API_KEY}
+      chat:
+        microsoft-foundry: true
+        microsoft-deployment-name: ${AZURE_OPENAI_CHAT_DEPLOYMENT:gpt-4.1-mini}
+        model: ${AZURE_OPENAI_CHAT_DEPLOYMENT:gpt-4.1-mini}
+        temperature: ${AZURE_OPENAI_TEMPERATURE:0.0}
+        max-tokens: ${AZURE_OPENAI_MAX_TOKENS:512}
+      embedding:
+        microsoft-foundry: true
+        microsoft-deployment-name: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT:text-embedding-3-small}
+        model: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT:text-embedding-3-small}

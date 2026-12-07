@@ -37,7 +37,7 @@ server:
       max-request-size: ${SERVER_SERVLET_MULTIPART_MAX_REQUEST_SIZE:20MB}
 
 # ── Camunda 8.9 local run (c8run Windows) ────────────────────────────
-# io.camunda.client package = camunda-spring-boot-3-starter
+# io.camunda.client package = camunda-spring-boot-4-starter
 # mode: self-managed + auth.method: none = correct for local c8run (no auth)
 ##for C8 config
 camunda:
@@ -46,8 +46,8 @@ camunda:
     auth:
       method: none
     # Addresses must include the protocol (http/https)
-    grpc-address: http://local-camunda-server:26500
-    rest-address: http://local-camunda-server:8080
+    grpc-address: ${CAMUNDA_GRPC_ADDRESS:http://localhost:26500}
+    rest-address: ${CAMUNDA_REST_ADDRESS:http://localhost:8080}
     # To use gRPC as default (required for job streaming)
     prefer-rest-over-grpc: false
     # Advanced settings
@@ -86,7 +86,7 @@ app:
     # Workers call the local mock APIs to simulate retryable and non-retryable connector failures.
     base-url: ${APP_MOCK_SERVICES_BASE_URL:http://localhost:8081}
     # Disable this for a stable happy-path run with no random transient failures.
-    random-5xx-enabled: ${APP_MOCK_SERVICES_RANDOM_5XX_ENABLED:true}
+    random-5xx-enabled: ${APP_MOCK_SERVICES_RANDOM_5XX_ENABLED:false}
     random-5xx-one-out-of: ${APP_MOCK_SERVICES_RANDOM_5XX_ONE_OUT_OF:1}
     # When true, worker-side HTTP 5xx failures are converted into immediate incidents by setting retries to 0.
     immediate-incident-on-5xx: ${APP_MOCK_SERVICES_IMMEDIATE_INCIDENT_ON_5XX:true}

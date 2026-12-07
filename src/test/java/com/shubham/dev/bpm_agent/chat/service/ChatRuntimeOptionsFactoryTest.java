@@ -1,11 +1,9 @@
 package com.shubham.dev.bpm_agent.chat.service;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.ai.azure.openai.AzureOpenAiChatOptions;
-import org.springframework.ai.azure.openai.AzureOpenAiResponseFormat;
 import org.springframework.ai.ollama.api.OllamaChatOptions;
+import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
-import org.springframework.ai.openai.api.ResponseFormat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -17,8 +15,8 @@ class ChatRuntimeOptionsFactoryTest {
     void buildsOllamaJsonAndTextOptions() {
         ChatRuntimeOptionsFactory factory = new ChatRuntimeOptionsFactory("ollama");
 
-        OllamaChatOptions jsonOptions = assertInstanceOf(OllamaChatOptions.class, factory.jsonModeOptions());
-        OllamaChatOptions textOptions = assertInstanceOf(OllamaChatOptions.class, factory.textModeOptions().orElseThrow());
+        OllamaChatOptions jsonOptions = assertInstanceOf(OllamaChatOptions.class, factory.jsonModeOptions().build());
+        OllamaChatOptions textOptions = assertInstanceOf(OllamaChatOptions.class, factory.textModeOptions().orElseThrow().build());
 
         assertEquals("json", jsonOptions.getFormat());
         assertEquals(null, textOptions.getFormat());
@@ -28,19 +26,9 @@ class ChatRuntimeOptionsFactoryTest {
     void buildsOpenAiJsonOptionsAndSkipsExplicitTextOptions() {
         ChatRuntimeOptionsFactory factory = new ChatRuntimeOptionsFactory("openai");
 
-        OpenAiChatOptions jsonOptions = assertInstanceOf(OpenAiChatOptions.class, factory.jsonModeOptions());
+        OpenAiChatOptions jsonOptions = assertInstanceOf(OpenAiChatOptions.class, factory.jsonModeOptions().build());
 
-        assertEquals(ResponseFormat.Type.JSON_OBJECT, jsonOptions.getResponseFormat().getType());
-        assertTrue(factory.textModeOptions().isEmpty());
-    }
-
-    @Test
-    void buildsAzureOpenAiJsonOptionsAndSkipsExplicitTextOptions() {
-        ChatRuntimeOptionsFactory factory = new ChatRuntimeOptionsFactory("azure-openai");
-
-        AzureOpenAiChatOptions jsonOptions = assertInstanceOf(AzureOpenAiChatOptions.class, factory.jsonModeOptions());
-
-        assertEquals(AzureOpenAiResponseFormat.Type.JSON_OBJECT, jsonOptions.getResponseFormat().getType());
+        assertEquals(OpenAiChatModel.ResponseFormat.Type.JSON_OBJECT, jsonOptions.getResponseFormat().getType());
         assertTrue(factory.textModeOptions().isEmpty());
     }
 }

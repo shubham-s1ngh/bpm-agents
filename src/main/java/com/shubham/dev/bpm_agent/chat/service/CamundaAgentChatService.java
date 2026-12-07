@@ -159,7 +159,7 @@ public class CamundaAgentChatService {
         for (int step = 0; step < 8; step++) {
             log.info("[AGENT LOOP - STEP {}] Dispatching active execution context stream to Qwen...", step);
 
-            ChatOptions runtimeOptions = forceTextMode
+            ChatOptions.Builder<?> runtimeOptions = forceTextMode
                     ? chatRuntimeOptionsFactory.textModeOptions().orElse(null)
                     : chatRuntimeOptionsFactory.jsonModeOptions();
 

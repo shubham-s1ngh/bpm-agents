@@ -19,7 +19,7 @@ import java.util.function.BiConsumer;
  * Factory for programmatic Camunda job worker registration.
  *
  * <p>Bypasses @JobWorker annotation processing (which has a dispatch bug in
- * camunda-spring-boot-3-starter 8.9.0 with REST polling).
+ * camunda-spring-boot-4-starter 8.9.0 with REST polling).
  *
  * <p>Usage: factory.register("my-job-type", this::myHandler);
  */

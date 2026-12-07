@@ -1,7 +1,7 @@
 # Workflow Agent Implementation Guide
 
 ## Project Snapshot
-- Stack: Spring Boot `3.5.15-SNAPSHOT`, Java `21`, Maven, JUnit 5, Spring AI, Camunda 8 REST integration.
+- Stack: Spring Boot `4.2.0`, Java `21`, Maven, JUnit 5, Spring AI `2.1.0`, Camunda 8 REST integration.
 - Base package is `com.shubham.dev.bpm_agent`.
 - This is no longer a scaffold. The repo contains:
   - Camunda diagnostic and incident-resolution tools
@@ -216,7 +216,7 @@ When changing tool names, retry semantics, workflow strategy behavior, evidence 
 
 ## Project-Specific Conventions to Preserve
 - Java release is `21`; do not introduce newer language/runtime requirements.
-- Parent and plugin versions are `3.5.15-SNAPSHOT`; snapshot repository requirements in `pom.xml` must remain valid.
+- Parent version is `4.2.0`; snapshot repository requirements in `pom.xml` must remain valid.
 - Keep instructions and examples Windows-friendly first.
 - Keep changes focused; do not rewrite unrelated workflow logic or BPMN context opportunistically.
 

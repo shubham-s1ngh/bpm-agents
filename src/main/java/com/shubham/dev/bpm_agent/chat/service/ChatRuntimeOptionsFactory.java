@@ -1,11 +1,9 @@
 package com.shubham.dev.bpm_agent.chat.service;
 
-import org.springframework.ai.azure.openai.AzureOpenAiChatOptions;
-import org.springframework.ai.azure.openai.AzureOpenAiResponseFormat;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.ollama.api.OllamaChatOptions;
+import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
-import org.springframework.ai.openai.api.ResponseFormat;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -14,8 +12,8 @@ import java.util.Optional;
 
 /**
  * Centralizes provider-specific runtime chat options so the orchestration layer
- * can keep one execution flow across OpenAI-compatible, Azure OpenAI, and
- * Ollama-backed chat models.
+ * can keep one execution flow across OpenAI-compatible (including Microsoft
+ * Foundry) and Ollama-backed chat models.
  */
 @Service
 public class ChatRuntimeOptionsFactory {
@@ -26,24 +24,20 @@ public class ChatRuntimeOptionsFactory {
         this.chatProvider = ChatProvider.from(configuredChatProvider);
     }
 
-    public ChatOptions jsonModeOptions() {
+    public ChatOptions.Builder<?> jsonModeOptions() {
         return switch (chatProvider) {
-            case OLLAMA -> OllamaChatOptions.builder().format("json").build();
+            case OLLAMA -> OllamaChatOptions.builder().format("json");
             case OPENAI -> OpenAiChatOptions.builder()
-                    .responseFormat(ResponseFormat.builder().type(ResponseFormat.Type.JSON_OBJECT).build())
-                    .build();
-            case AZURE_OPENAI -> AzureOpenAiChatOptions.builder()
-                    .responseFormat(AzureOpenAiResponseFormat.builder()
-                            .type(AzureOpenAiResponseFormat.Type.JSON_OBJECT)
-                            .build())
-                    .build();
+                    .responseFormat(OpenAiChatModel.ResponseFormat.builder()
+                            .type(OpenAiChatModel.ResponseFormat.Type.JSON_OBJECT)
+                            .build());
         };
     }
 
-    public Optional<ChatOptions> textModeOptions() {
+    public Optional<ChatOptions.Builder<?>> textModeOptions() {
         return switch (chatProvider) {
-            case OLLAMA -> Optional.of(OllamaChatOptions.builder().format((String) null).build());
-            case OPENAI, AZURE_OPENAI -> Optional.empty();
+            case OLLAMA -> Optional.of(OllamaChatOptions.builder().format((String) null));
+            case OPENAI -> Optional.empty();
         };
     }
 
@@ -53,16 +47,14 @@ public class ChatRuntimeOptionsFactory {
 
     enum ChatProvider {
         OLLAMA,
-        OPENAI,
-        AZURE_OPENAI;
+        OPENAI;
 
         static ChatProvider from(String configuredChatProvider) {
             return switch (normalize(configuredChatProvider)) {
                 case "ollama" -> OLLAMA;
-                case "azure-openai" -> AZURE_OPENAI;
                 case "openai", "" -> OPENAI;
                 default -> throw new IllegalStateException(
-                        "Unsupported spring.ai.model.chat provider `%s`. Expected one of: openai, azure-openai, ollama."
+                        "Unsupported spring.ai.model.chat provider `%s`. Expected one of: openai, ollama."
                                 .formatted(configuredChatProvider)
                 );
             };

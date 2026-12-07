@@ -1,10 +1,10 @@
 # Camunda Spring Boot Agent
 
 ## Tech Stack
-- Runtime: Java 21 (Spring Boot 3.x)
-- AI Framework: Spring AI with profile-selectable OpenAI API or local Ollama
+- Runtime: Java 21 (Spring Boot 4.2.x)
+- AI Framework: Spring AI with profile-selectable OpenAI API, Microsoft Foundry, or local Ollama
 - Network: Spring RestClient / OpenFeign to Camunda 8 REST API
-- Camunda 8.6
+- Camunda 8.9
 
 ## Architecture Decisions
 - Use Spring AI's `@Tool` / `ChatClient` Function Calling API for LLM tools.
@@ -15,6 +15,7 @@
 
 - `openai` is the default profile. Set the API key for the current PowerShell session: `$env:OPENAI_API_KEY = "your-openai-api-key"`
 - Select OpenAI explicitly: `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=openai"`
+- Select Azure OpenAI: `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=azure-openai"`; set `AZURE_OPENAI_ENDPOINT` to the Azure OpenAI v1 endpoint ending in `/openai/v1` and provide `AZURE_OPENAI_API_KEY`.
 - Select local Ollama: `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=ollama"`
 - Override OpenAI models with `OPENAI_CHAT_MODEL` and `OPENAI_EMBEDDING_MODEL`; override local models with `OLLAMA_MODEL` and `OLLAMA_EMBEDDING_MODEL`.
 

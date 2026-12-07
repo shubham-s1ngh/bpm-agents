@@ -67,10 +67,10 @@ Current order workflow support includes:
 
 ## Runtime Stack
 
-- Spring Boot `3.5.15-SNAPSHOT`
+- Spring Boot `4.2.0`
 - Java `21`
 - Camunda `8.9.0`
-- Spring AI
+- Spring AI `2.1.0`
 - Ollama-compatible chat model
 - Ollama-compatible embedding model
 - H2 + Flyway for consultant-managed rule persistence
